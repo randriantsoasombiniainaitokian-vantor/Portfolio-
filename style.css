@@ -1,0 +1,297 @@
+* {
+    box-sizing: border-box;
+    text-decoration: none;
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    background-color: #0b0b10; /* couleur de secours si l'image est absente */
+    background-image: url("img1.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- Navigation ---------- */
+.barre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+}
+
+.logo {
+    color: red;
+    font-size: 28px;
+    font-style: italic;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 4%;
+    border: 1px solid rgb(231, 7, 7);
+    border-radius: 30px;
+    padding: 10px 20px;
+    width: 900px;
+    max-width: 95%;
+    backdrop-filter: blur(6px);
+}
+
+.menu a:hover {
+    color: red;
+}
+
+/* ---------- Sections : une seule visible à la fois ---------- */
+main section {
+    display: none;
+    padding: 40px 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* affiche la section sélectionnée */
+main section:target {
+    display: block;
+}
+
+/* affiche l'accueil au démarrage (aucune section ciblée) */
+main:not(:has(section:target)) #accueil {
+    display: block;
+}
+
+main section p,
+main section li,
+main section h1,
+main section h2,
+main section h3 {
+    margin-bottom: 12px;
+}
+
+/* ---------- Accueil ---------- */
+.container {
+    border: 1px solid red;
+    border-radius: 30px;
+    margin-top: 40px;
+    padding: 60px 30px;
+    backdrop-filter: blur(6px);
+    text-align: center;
+}
+
+.accueil {
+    font-size: 20px;
+}
+
+.go,
+.intro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ---------- Sous-titres ---------- */
+.sous_titre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px;
+    margin: 10px 0;
+    border: 1px solid rgb(231, 7, 7);
+    border-radius: 15px;
+    width: 200px;
+    max-width: 100%;
+    backdrop-filter: blur(4px);
+}
+
+/* ---------- À propos ---------- */
+.prenom {
+    color: red;
+}
+
+.profil {
+    width: 200px;
+    height: 200px;
+    border-radius: 20%;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.profil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Logos des langages ---------- */
+.logo1,
+.compt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 25px;
+    margin: 10px 0 20px;
+}
+
+.logo1 i,
+.compt i {
+    font-size: 56px;
+}
+
+/* ---------- Parcours / Expériences ---------- */
+#parcours ul,
+#experiences ul {
+    padding-left: 25px;
+}
+
+#parcours li,
+#experiences li {
+    margin-bottom: 20px;
+}
+
+/* ---------- Contact ---------- */
+.Contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.appel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    border: 1px solid rgb(231, 7, 7);
+    border-radius: 30px;
+    padding: 30px;
+    width: 900px;
+    max-width: 100%;
+    backdrop-filter: blur(6px);
+}
+
+.reseaux {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.suivie {
+    font-size: 30px;
+    color: red;
+}
+
+.icones {
+    display: flex;
+    gap: 25px;
+}
+
+.icones i {
+    font-size: 48px;
+}
+
+.icones a:hover i,
+.info:hover {
+    opacity: 0.75;
+}
+
+/* GitHub (icône sombre par défaut) reste blanc */
+.icones .devicon-github-original {
+    color: white;
+}
+
+.whatsapp i {
+    color: #25d366;
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+}
+
+.info i {
+    font-size: 22px;
+    color: red;
+}
+
+.foot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* ---------- Adaptation à tous les appareils ---------- */
+
+/* Très grands écrans */
+@media (min-width: 1400px) {
+    main section { max-width: 1200px; }
+    body { font-size: 18px; }
+}
+
+/* Tablettes */
+@media (max-width: 900px) {
+    main section { padding: 30px 20px; }
+    .container { padding: 50px 20px; }
+    .logo1 i, .compt i { font-size: 48px; }
+}
+
+/* Téléphones */
+@media (max-width: 600px) {
+    body { background-attachment: scroll; } /* évite les bugs du fond fixe sur mobile */
+    .logo { font-size: 22px; }
+    .menu {
+        gap: 8px 15px;
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+    main section { padding: 25px 15px; }
+    .container { padding: 40px 15px; margin-top: 20px; }
+    .accueil { font-size: 17px; }
+    .go { font-size: 24px; text-align: center; }
+    main section h1 { font-size: 24px; }
+    main section h2 { font-size: 20px; }
+    .logo1, .compt { gap: 18px; }
+    .logo1 i, .compt i { font-size: 40px; }
+    .icones { gap: 20px; }
+    .icones i { font-size: 38px; }
+    .appel { padding: 20px 15px; }
+    .suivie { font-size: 24px; }
+    .info {
+        font-size: 15px;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+    main section p br { display: none; } /* laisse le texte se replier naturellement */
+}
+
+/* Très petits téléphones */
+@media (max-width: 360px) {
+    .menu { font-size: 12px; gap: 6px 10px; }
+    .logo1 i, .compt i { font-size: 34px; }
+}
